@@ -44,7 +44,8 @@ profile ssh /usr/bin/ssh {
   owner @{HOME}/.ssh/   rw,
   owner @{HOME}/.ssh/** rl,
   owner @{HOME}/.ssh/known_hosts{,.*} rwl,
-  owner @{HOME}/.ssh/control-*.sock{,.*} rwl,
+  # XXX: owner doesn't work inside containers: apparmor="DENIED" operation="connect" class="file" namespace="root//lxd-puppet_<var-snap-lxd-common-lxd>" profile="ssh" name="/root/.ssh/control-git@git.sdeziel.info:22.sock.hWWs4EbxYQv0PKam" pid=101909 comm="ssh" requested_mask="wr" denied_mask="wr" fsuid=851968 ouid=0
+  @{HOME}/.ssh/control-*.sock{,.*} rwl,
   owner @{HOME}/.ssh/control/** rwl,
   audit deny @{HOME}/.ssh/authorized_keys{,2} rw,
   audit deny @{HOME}/.ssh/config w,
