@@ -1,0 +1,27 @@
+# Author: Simon Deziel
+# vim:syntax=apparmor
+
+abi <abi/3.0>,
+include <tunables/global>
+
+profile ssh-agent /usr/bin/ssh-agent flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/openssl>
+
+  /usr/bin/ssh-agent r,
+
+  /tmp/                         rw,
+  owner /tmp/ssh-*/             rw,
+  owner /tmp/ssh-*/agent.@{pid} rw,
+  owner /run/user/[0-9]*/keyring/.ssh rw,
+  owner /run/user/[0-9]*/openssh_agent rw,
+
+  # ssh-askpass providers
+  /usr/bin/im-launch                 PUx,
+  /usr/bin/kwalletaskpass            PUx,
+  /usr/bin/ksshaskpass               PUx,
+  /usr/bin/ssh-askpass-fullscreen    PUx,
+  /usr/lib/openssh/gnome-ssh-askpass PUx,
+
+  include if exists <local/usr.bin.ssh-agent>
+}
