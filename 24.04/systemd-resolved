@@ -29,6 +29,9 @@ profile systemd-resolved /{usr/,}lib/systemd/systemd-resolved flags=(attach_disc
   /run/systemd/netif/links/**   r,
   owner /run/systemd/resolve/** rw,
 
+  unix (bind) type=stream addr="@*/bus/systemd-resolve/bus-api-resolve",
+  owner @{sys}/fs/cgroup/system.slice/systemd-resolved.service/memory.pressure rw,
+
   dbus bind
     bus=system
     name=org.freedesktop.resolve1,
