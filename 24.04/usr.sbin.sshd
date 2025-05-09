@@ -158,6 +158,10 @@ profile sshd /usr/sbin/sshd flags=(attach_disconnected) {
      type=dgram
      addr="@userdb-*",
 
+  unix bind
+     type=stream
+     addr="@*/bus/sshd/system",
+
   /etc/legal r,
   /etc/motd r,
   /run/motd{,.dynamic}{,.new} rw,
