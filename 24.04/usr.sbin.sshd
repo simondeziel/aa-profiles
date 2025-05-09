@@ -170,6 +170,13 @@ profile sshd /usr/sbin/sshd flags=(attach_disconnected) {
 
   /run/systemd/notify w,
 
+  # XXX: abstractions/libpam-systemd is missing this
+  dbus send
+    bus=system
+    path=/org/freedesktop/login1
+    interface=org.freedesktop.login1.Manager
+    member=CreateSessionWithPIDFD,
+
   # Site-specific additions and overrides. See local/README for details.
   include if exists <local/usr.sbin.sshd>
 }
