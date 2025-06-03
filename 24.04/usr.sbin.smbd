@@ -29,6 +29,10 @@ profile smbd /usr/{bin,sbin}/smbd flags=(attach_disconnected) {
 
   /run/systemd/notify w,
 
+  # unique per-machine identifier
+  /etc/machine-id r,
+  /var/lib/dbus/machine-id r,
+
   /etc/mtab r,
   /etc/netgroup r,
   /etc/printcap r,
