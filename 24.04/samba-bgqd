@@ -2,7 +2,7 @@ abi <abi/4.0>,
 
 include <tunables/global>
 
-profile samba-bgqd /usr/lib*/samba/{,samba/}samba-bgqd {
+profile samba-bgqd /usr/lib*/samba/{,samba/}samba-bgqd flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/cups-client>
   include <abstractions/nameservice>

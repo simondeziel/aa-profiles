@@ -13,7 +13,7 @@ abi <abi/4.0>,
 
 include <tunables/global>
 
-profile samba-dcerpcd /usr/lib*/samba/{,samba/}samba-dcerpcd {
+profile samba-dcerpcd /usr/lib*/samba/{,samba/}samba-dcerpcd flags=(attach_disconnected) {
   include <abstractions/samba-rpcd>
 
   @{run}/{,samba/}samba-dcerpcd.pid rwk,
