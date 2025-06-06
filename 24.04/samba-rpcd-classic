@@ -18,6 +18,12 @@ profile samba-rpcd-classic /usr/lib*/samba/{,samba/}rpcd_classic flags=(attach_d
   include <abstractions/wutmp>
 
   /usr/lib*/samba/{,samba/}rpcd_classic mr,
+  /usr/lib*/samba/{,samba/}samba-dcerpcd Px -> samba-dcerpcd,
+
+  /dev/urandom rw,
+
+  @{run}/samba/ncalrpc/ rw,
+  @{run}/samba/ncalrpc/** rw,
 
   @{HOMEDIRS}/** lrwk,
 
