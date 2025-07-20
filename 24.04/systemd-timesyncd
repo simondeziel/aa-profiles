@@ -1,7 +1,7 @@
 # vim:syntax=apparmor
 # Last Modified: Sun Sep 05 16:48:05 2021
 
-abi <abi/3.0>,
+abi <abi/4.0>,
 
 include <tunables/global>
 
