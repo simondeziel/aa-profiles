@@ -14,7 +14,7 @@
 #
 # vim:syntax=apparmor
 
-abi <abi/3.0>,
+abi <abi/4.0>,
 include <tunables/global>
 
 profile sshd /usr/sbin/sshd flags=(attach_disconnected) {
