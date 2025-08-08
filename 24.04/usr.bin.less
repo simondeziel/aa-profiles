@@ -9,6 +9,9 @@ profile less /usr/bin/less {
 
   capability dac_read_search,
 
+  # DAC_READ_SEARCH should be enough to just grant read access
+  deny capability dac_override,
+
   # prevent "live" decompression or shell exec
   deny /usr/bin/dash x,
 
