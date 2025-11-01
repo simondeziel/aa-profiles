@@ -39,6 +39,7 @@ profile ssh /usr/bin/ssh {
   owner /run/user/[0-9]*/keyring*/ssh rw,
   owner /run/user/[0-9]*/ssh-*.sock* rwl,
   owner /run/user/[0-9]*/openssh_agent rw,
+  owner /run/user/[0-9]*/gnupg/S.gpg-agent.ssh rw,
   owner @{PROC}/@{pid}/fd/ r,
 
   # human users
