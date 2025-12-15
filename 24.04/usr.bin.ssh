@@ -16,6 +16,7 @@ profile ssh /usr/bin/ssh {
   signal (receive) set=(int,stp,term,winch) peer=scp,
   signal (receive) set=(int,stp,term,winch) peer=sftp,
   signal (receive) set=(int,stp,term,winch) peer=sshfs,
+  signal (send) set=(int,stp,term,hup) peer=ssh//cloudflared,
 
   unix (send,receive) type=stream peer=(label=sftp),
   unix (send,receive) type=stream peer=(label=ssh),
@@ -97,10 +98,15 @@ profile ssh /usr/bin/ssh {
     include <abstractions/base>
     include <abstractions/nameservice>
 
+    signal (receive) set=(int,stp,term,hup) peer=ssh,
+
     /snap/*cloudflared/*/usr/bin/cloudflared rm,
 
     owner @{HOME}/.cloudflared/   rw,
     owner @{HOME}/.cloudflared/** rw,
+
+    owner @{PROC}/@{pid}/cgroup r,
+    owner @{PROC}/@{pid}/mountinfo r,
   }
 
 
