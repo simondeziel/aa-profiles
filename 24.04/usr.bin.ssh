@@ -85,7 +85,7 @@ profile ssh /usr/bin/ssh {
     # XXX: Cx doesn't work. For details, see
     # https://lists.ubuntu.com/archives/apparmor/2012-November/003114.html
     #/usr/bin/xauth Cx -> xauth,
-    /usr/bin/xauth Px -> /usr/bin/ssh//xauth,
+    /usr/bin/xauth Px -> ssh//xauth,
 
     # unlocking the key is done by the parent so why is this needed?
     /dev/tty rw,
