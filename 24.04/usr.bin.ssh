@@ -87,9 +87,22 @@ profile ssh /usr/bin/ssh {
     #/usr/bin/xauth Cx -> xauth,
     /usr/bin/xauth Px -> ssh//xauth,
 
+    /snap/*cloudflared/*/usr/bin/cloudflared Px -> ssh//cloudflared,
+
     # unlocking the key is done by the parent so why is this needed?
     /dev/tty rw,
   }
+
+  profile cloudflared {
+    include <abstractions/base>
+    include <abstractions/nameservice>
+
+    /snap/*cloudflared/*/usr/bin/cloudflared rm,
+
+    owner @{HOME}/.cloudflared/   rw,
+    owner @{HOME}/.cloudflared/** rw,
+  }
+
 
   /tmp/.X11-unix/* r,
   owner /tmp/ssh-*/xauthfile w,
