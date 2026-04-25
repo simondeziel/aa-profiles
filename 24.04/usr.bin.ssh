@@ -44,6 +44,23 @@ profile ssh /usr/bin/ssh {
   owner /run/user/[0-9]*/gnupg/S.gpg-agent.ssh rw,
   owner @{PROC}/@{pid}/fd/ r,
 
+  # Secure Key (sk)
+  /usr/lib/openssh/ssh-sk-helper Cx -> ssh-sk-helper,
+  profile ssh-sk-helper {
+    include <abstractions/base>
+
+    unix (send,receive) type=stream peer=(label=ssh),
+
+    /usr/lib/openssh/ssh-sk-helper rm,
+    /sys/bus/              r,
+    /sys/class/            r,
+    /sys/class/hidraw/     r,
+    /sys/devices/**/uevent r,
+    /dev/hidraw0           rwk,
+
+    /sys/devices/pci**/usb*/**/{manufacturer,product} r,
+  }
+
   # human users
   owner @{HOME}/.ssh/   rw,
   owner @{HOME}/.ssh/** rl,
