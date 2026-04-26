@@ -8,6 +8,8 @@ profile ssh-agent /usr/bin/ssh-agent flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/openssl>
 
+  unix (send,receive) type=stream peer=(label=ssh-agent//ssh-sk-helper),
+
   /usr/bin/ssh-agent r,
 
   /tmp/                         rw,
@@ -22,6 +24,23 @@ profile ssh-agent /usr/bin/ssh-agent flags=(attach_disconnected) {
   /usr/bin/ksshaskpass               PUx,
   /usr/bin/ssh-askpass-fullscreen    PUx,
   /usr/lib/openssh/gnome-ssh-askpass PUx,
+
+  # Secure Key (sk)
+  /usr/lib/openssh/ssh-sk-helper Cx -> ssh-sk-helper,
+  profile ssh-sk-helper {
+    include <abstractions/base>
+
+    unix (send,receive) type=stream peer=(label=ssh-agent),
+
+    /usr/lib/openssh/ssh-sk-helper rm,
+    /sys/bus/              r,
+    /sys/class/            r,
+    /sys/class/hidraw/     r,
+    /sys/devices/**/uevent r,
+    /dev/hidraw0           rwk,
+
+    /sys/devices/pci**/usb*/**/{manufacturer,product} r,
+  }
 
   include if exists <local/usr.bin.ssh-agent>
 }
