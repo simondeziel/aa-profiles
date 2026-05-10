@@ -1,0 +1,24 @@
+# Author: Simon Deziel
+# vim:syntax=apparmor
+
+abi <abi/5.0>,
+include <tunables/global>
+
+profile wget /usr/bin/wget flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/user-tmp>
+  include <abstractions/user-write>
+  include <abstractions/ubuntu-browsers.d/user-files>
+  include <abstractions/openssl>
+  include <abstractions/ssl_certs>
+
+  /etc/wgetrc              r,
+  owner @{HOME}/.wgetrc    r,
+  owner @{HOME}/.wget-hsts rwk,
+  owner @{PROC}/@{pid}/fd/[0-9]+ w,
+  /usr/bin/wget             mr,
+  /usr/share/publicsuffix/* r,
+
+  include if exists <local/usr.bin.wget>
+}
