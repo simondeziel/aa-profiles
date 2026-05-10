@@ -1,0 +1,28 @@
+# Author: Simon Deziel
+# vim:syntax=apparmor
+
+abi <abi/5.0>,
+include <tunables/global>
+
+profile less /usr/bin/less {
+  include <abstractions/base>
+  include <abstractions/consoles>
+
+  capability dac_read_search,
+
+  # DAC_READ_SEARCH should be enough to just grant read access
+  deny capability dac_override,
+
+  # prevent "live" decompression or shell exec
+  deny /usr/bin/dash x,
+
+  /usr/bin/less rmix,
+
+  # less history
+  owner @{HOME}/.lesshst rw,
+  owner @{HOME}/.lesshsQ w,
+
+  /** r,
+
+  include if exists <local/usr.bin.less>
+}
