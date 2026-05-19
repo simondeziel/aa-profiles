@@ -5,7 +5,9 @@ abi <abi/5.0>,
 include <tunables/global>
 
 profile scp /usr/bin/scp {
+  include <abstractions/authd>
   include <abstractions/base>
+  include <abstractions/nss-systemd>
 
   signal (send) set=(int,stp,term,winch) peer=ssh,
 
