@@ -1,0 +1,53 @@
+# vim:syntax=apparmor
+# Last Modified: Sun Sep 05 16:48:05 2021
+
+abi <abi/5.0>,
+
+include <tunables/global>
+
+profile systemd-timesyncd /{usr/,}lib/systemd/systemd-timesyncd flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/dbus-strict>
+
+  capability sys_time,
+
+  @{PROC}/cmdline r,
+  @{PROC}/sys/kernel/osrelease r,
+
+  /etc/systemd/timesyncd.conf            r,
+  /etc/systemd/timesyncd.conf.d/*        r,
+  /run/systemd/timesyncd.conf.d/*        r,
+  /{usr/,}lib/systemd/timesyncd.conf.d/* r,
+
+  /var/lib/systemd/timesync/*            rw,
+
+  /run/systemd/notify w,
+
+  /run/systemd/timesync/*                rw,
+
+  /run/systemd/netif/state               r,
+
+  # Pressure Stall Information (PSI) monitoring
+  /sys/fs/cgroup/system.slice/systemd-timesyncd.service/memory.pressure rw,
+
+  # Abstract unix sockets for the bus API
+  unix (bind) type=stream addr="@*/bus/systemd-timesyn/bus-api-timesync",
+
+  dbus bind
+    bus=system
+    name=org.freedesktop.timesync1,
+  dbus send
+    bus=system
+    path=/org/freedesktop/DBus
+    interface=org.freedesktop.DBus
+    member=RequestName,
+  dbus receive
+    bus=system
+    path=/org/freedesktop/timesync1{,**}
+    interface=org.freedesktop.DBus.Properties
+    member=GetAll,
+
+  # Site-specific additions and overrides. See local/README for details.
+  include if exists <local/systemd-timesyncd>
+}
