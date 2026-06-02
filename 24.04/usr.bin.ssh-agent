@@ -37,7 +37,7 @@ profile ssh-agent /usr/bin/ssh-agent flags=(attach_disconnected) {
     /sys/class/            r,
     /sys/class/hidraw/     r,
     /sys/devices/**/uevent r,
-    /dev/hidraw0           rwk,
+    /dev/hidraw[0-9]*      rwk,
 
     /sys/devices/pci**/usb*/**/{manufacturer,product} r,
   }
