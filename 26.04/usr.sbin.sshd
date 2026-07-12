@@ -154,7 +154,9 @@ profile sshd /usr/sbin/sshd flags=(attach_disconnected) {
 
   unix bind
      type=stream
-     addr="@*/bus/sshd/system",
+     addr="@*/bus/sshd-session/system",
+
+  /run/systemd/io.systemd.Login rw,
 
   /etc/legal r,
   /etc/motd r,
