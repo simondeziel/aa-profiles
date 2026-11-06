@@ -34,14 +34,14 @@ profile apt-dater-host-wrapper /usr/local/bin/apt-dater-host-wrapper {
     /usr/lib/@{multiarch}/perl-base/auto/List/Util/Util.so m,
     owner /var/lib/aptdater/ r,
 
-    /usr/bin/sudo Px -> apt-dater-host-wrapper//sudo_aptdater,
+    /usr/{,lib/cargo/}bin/sudo Px -> apt-dater-host-wrapper//sudo_aptdater,
     /usr/lib/ubuntu-advantage/* Px -> apt-dater-host-wrapper//ubuntu_advantage,
     unix (send, receive) type=stream peer=(label=apt-dater-host-wrapper//ubuntu_advantage),
 
-    /{,usr/}bin/cat   ix,
+    /usr/{bin,lib/cargo/bin/coreutils}/cat ix,
+    /usr/{bin,lib/cargo/bin/coreutils}/uname ix,
     /{,usr/}bin/dash  ix,
     /{,usr/}bin/grep  ix,
-    /{,usr/}bin/uname ix,
 
     /usr/bin/imvirt      PUx,
     /usr/bin/ischroot    PUx,
@@ -81,6 +81,7 @@ profile apt-dater-host-wrapper /usr/local/bin/apt-dater-host-wrapper {
 
     signal (send) set=(winch) peer=unconfined,
     ptrace (read) peer=unconfined,
+    ptrace (read) peer=apt-dater-host-wrapper//aptdater,
 
     dbus (send)
          bus=system
@@ -109,7 +110,7 @@ profile apt-dater-host-wrapper /usr/local/bin/apt-dater-host-wrapper {
     /etc/security/limits.d/ r,
     /etc/security/limits.d/* r,
 
-    /usr/bin/sudo mr,
+    /usr/{,lib/cargo/}bin/sudo mr,
     /usr/lib/sudo/*.so m,
     /usr/libexec/sudo/*.so mr,
     /usr/libexec/sudo/*.so.[0-9]* mr,
@@ -122,7 +123,7 @@ profile apt-dater-host-wrapper /usr/local/bin/apt-dater-host-wrapper {
 
     @{PROC}/sys/kernel/seccomp/actions_avail r,
     owner @{PROC}/@{pid}/limits r,
-    owner @{PROC}/@{pid}/stat r,
+    @{PROC}/@{pid}/stat r,
     owner @{PROC}/@{pid}/fd/ r,
 
     /usr/bin/apt-get PUx,
