@@ -1,0 +1,20 @@
+# Author: Simon Deziel
+# vim:syntax=apparmor
+
+abi <abi/5.0>,
+include <tunables/global>
+
+profile blocky /usr/{,local/}bin/blocky flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/openssl>
+
+  /etc/blocky/**  r,
+  /usr/{,local/}bin/blocky mr,
+
+  /etc/hostname r,
+  @{PROC}/@{pid}/cgroup    r,
+  @{PROC}/@{pid}/mountinfo r,
+
+  include if exists <local/blocky>
+}
