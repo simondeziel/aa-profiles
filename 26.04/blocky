@@ -16,5 +16,7 @@ profile blocky /usr/{,local/}bin/blocky flags=(attach_disconnected) {
   @{PROC}/@{pid}/cgroup    r,
   @{PROC}/@{pid}/mountinfo r,
 
+  owner /var/cache/private/blocky/** rw,
+
   include if exists <local/blocky>
 }
